@@ -4,6 +4,25 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog and this project follows SemVer.
 
+## [1.0.0] - 2026-12-18
+
+No usage changes from 0.2.1. This release declares the package stable.
+
+### Changed
+
+- Mark the package as stable: version 1.0.0 and the
+  `Development Status :: 5 - Production/Stable` classifier.
+- Document what 1.x keeps stable in the README: the public API (`HwpHwpxLoader`,
+  `HwpHwpxDirectoryLoader`, `HwpHwpxLoaderError`, `__version__`), both loaders'
+  constructor options, and the metadata keys. Underscore names, the `parser_compat`
+  module and the exact rendered string formats are not public API.
+- Document the parser policy: `hwp-hwpx-parser` stays pinned to `==1.0.0`; a parser
+  upgrade ships as a minor/patch release if the 1.x guarantees hold, otherwise as 2.0.0.
+- Clarify in the README that the `distribution` extra is optional, only for distribution
+  HWP documents, installs `pyhwp` (AGPLv3+) and `six`, and needs
+  `distribution_backend="pyhwp"`. Fix the English README parser version to `==1.0.0`.
+- Let mypy skip missing type information for `hwp_hwpx_parser` and `hwp5` only.
+
 ## [0.2.1] - 2026-10-16
 
 ### Fixed
