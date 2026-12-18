@@ -4,7 +4,7 @@ All notable changes to this project will be documented in this file.
 
 The format is based on Keep a Changelog and this project follows SemVer.
 
-## [1.0.0] - Unreleased
+## [1.0.0] - 2026-12-18
 
 No usage changes from 0.2.1. This release declares the package stable.
 
