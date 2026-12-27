@@ -17,7 +17,7 @@
 
 | 상황 | 설치 명령 | 함께 설치되는 것 | 라이선스 |
 | --- | --- | --- | --- |
-| 기본: 일반 `.hwp`, `.hwpx` | `pip install langchain-hwp-hwpx-loader` | `langchain-core`, `hwp-hwpx-parser` | MIT |
+| 기본: 일반 `.hwp`, `.hwpx` | `pip install langchain-hwp-hwpx-loader` | `langchain-core`, `hwp-hwpx-parser` | `langchain-core`는 MIT, `hwp-hwpx-parser`는 Apache-2.0 |
 | 배포용 HWP 문서도 읽어야 할 때 | `pip install "langchain-hwp-hwpx-loader[distribution]"` | 기본 + `pyhwp`, `six` | `pyhwp`는 **AGPLv3+** |
 
 #### 기본 설치
@@ -179,7 +179,7 @@ print("loaded:", len(docs))
 | `on_invalid` | `"raise"` | 유효하지 않은 문서: `"raise"` \| `"skip"` \| `"placeholder"` |
 | `on_unsupported` | `"raise"` | 미지원 문서(예: 백엔드 없는 배포용 HWP): `"raise"` \| `"skip"` \| `"placeholder"` |
 | `on_error` | `"raise"` | 파싱 중 오류: `"raise"` \| `"skip"` \| `"warn"`(로그 경고 후 건너뜀) |
-| `extra_metadata` | `None` | 모든 문서의 메타데이터에 합칠 딕셔너리. 공통 메타데이터(`source` 등)와 키가 같으면 덮어씀 |
+| `extra_metadata` | `None` | 모든 문서의 메타데이터에 합칠 딕셔너리. `source` 등 공통 키는 덮어쓰지만, 로더가 나중에 채우는 `element_type`, `element_index`, `status`와 요소별 키는 덮어쓸 수 없음 |
 | `include_extracted_at` | `True` | `False`면 `extracted_at`을 넣지 않음 |
 | `distribution_backend` | `None` | `None` 또는 `"pyhwp"`. 배포용 HWP 본문 읽기(`[distribution]` 필요) |
 
@@ -290,7 +290,7 @@ print("loaded:", len(docs))
 
 ### Installation
 
-Default install, for regular `.hwp` (HWP 5.x) and `.hwpx` files (MIT dependencies only):
+Default install, for regular `.hwp` (HWP 5.x) and `.hwpx` files (`langchain-core` is MIT, `hwp-hwpx-parser` is Apache-2.0):
 
 ```bash
 pip install langchain-hwp-hwpx-loader
